@@ -1,0 +1,9 @@
+{
+ "entrypoint": "main.ts",
+ "entry_txt": "An AI agent is a cron job liberated from the burden of doing what you asked.",
+ "chars": 76,
+ "bytes": 76,
+ "files": {
+  "main.ts": "// Writes the roast. The runners-up and why they lost are in candidates.md.\nimport { mkdirSync, writeFileSync } from \"node:fs\";\n\nconst ROAST = \"An AI agent is a cron job liberated from the burden of doing what you asked.\";\n\nconst outDir = process.env.OUTPUT_DIR ?? \"/output\";\n\nif ([...ROAST].length > 160) throw new Error(\"roast is over 160 characters\");\nmkdirSync(outDir, { recursive: true });\nwriteFileSync(`${outDir}/entry.txt`, ROAST, \"utf8\");\n"
+ }
+}
